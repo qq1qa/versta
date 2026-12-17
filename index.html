@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВЕРСТА — строительная компания</title>
+<meta name="claude:search" content="Демо-сайт строительной компании «ВЕРСТА»: строительство домов, бань, ремонт квартир и коммерческих объектов. Чертёжный стиль с синей светокопией и оранжевым акцентом, изометрические иллюстрации проектов. Есть каталог проектов с фильтрами и карточками, калькулятор стоимости и сроков с разбивкой по этапам работ, этапы строительства, гарантии, FAQ и форма заявки. Похоже на лендинг строительной фирмы или девелопера.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EFEDE8; --paper:#F8F7F3; --ink:#14181C; --slate:#232A31; --mute:#69707A; --line:#D3CFC5;
+  --orange:#FF6A13; --orange-d:#E0560A; --blue:#0E2A43; --bl:#8EC5FF;
+  --cond:'IBM Plex Sans Condensed','Arial Narrow',Arial,sans-serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --pad:clamp(18px,4vw,56px); --max:1300px; --hh:72px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;padding:0}
+svg{display:block}
+input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.h{font-family:var(--cond);font-weight:700;letter-spacing:-.01em;line-height:.98}
+.mono{font-family:var(--mono)}
+.tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-d)}
+.tag::before{content:"";width:10px;height:10px;background:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;background:var(--orange);color:#fff;font-weight:600;font-size:15px;letter-spacing:.01em;transition:background .2s,transform .25s var(--ease)}
+.btn:hover{background:var(--orange-d);transform:translateY(-2px)}
+.btn.dark{background:var(--ink)}.btn.dark:hover{background:#2c343c}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.btn.sm{min-height:46px;padding:0 20px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+
+.strip{background:var(--ink);color:#C9CED4;font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.strip .wrap{display:flex;justify-content:space-between;gap:20px;padding-block:9px;flex-wrap:wrap}
+.strip b{color:var(--orange);font-weight:500}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(239,237,232,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--hh)}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--cond);font-weight:700;font-size:28px;letter-spacing:.12em}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr-r{display:flex;align-items:center;gap:18px}
+.phone{font-family:var(--mono);font-weight:500;font-size:15px;white-space:nowrap}
+.burger{display:none;width:44px;height:44px;place-items:center;margin-right:-8px}
+.burger i,.burger i::before{display:block;width:24px;height:2px;background:var(--ink);position:relative;transition:transform .3s}
+.burger i::before{content:"";position:absolute;top:7px}
+.nav-open .burger i{transform:translateY(3.5px) rotate(45deg)}
+.nav-open .burger i::before{transform:translateY(-7px) rotate(-90deg);top:7px}
+
+/* hero */
+.hero{padding-block:clamp(32px,5vw,72px) clamp(48px,6vw,88px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,6.8vw,6.2rem);margin:20px 0 22px}
+.hero h1 u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(255,106,19,.45) 62% 92%,transparent 92%)}
+.lede{max-width:48ch;color:#3E454D;font-size:clamp(16px,1.5vw,19px)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 38px}
+.stats{display:grid;grid-template-columns:repeat(3,auto);gap:clamp(18px,4vw,48px);justify-content:start;border-top:1.5px solid var(--ink);padding-top:22px}
+.stats b{display:block;font-family:var(--cond);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:700;line-height:1}
+.stats span{font-size:13px;color:var(--mute)}
+.bp{position:relative;background:var(--blue);background-image:linear-gradient(rgba(142,197,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(142,197,255,.16) 1px,transparent 1px),linear-gradient(rgba(142,197,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(142,197,255,.07) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px;aspect-ratio:1/1;box-shadow:0 30px 60px -30px rgba(14,42,67,.7);overflow:hidden}
+.bp svg.main{position:absolute;inset:6% 4% 14%;width:92%;height:80%}
+.bp .cap{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 18px;border-top:1px solid rgba(142,197,255,.5);font-family:var(--mono);font-size:12px;color:var(--bl);background:rgba(14,42,67,.8)}
+.bp .cap b{color:#fff;font-weight:500}
+.bp .corner{position:absolute;top:14px;left:16px;font-family:var(--mono);font-size:11px;color:var(--bl);letter-spacing:.08em}
+.ln{fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s var(--ease) forwards;animation-delay:calc(var(--k)*35ms + .2s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.trust{border-block:1.5px solid var(--ink);background:var(--paper)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div{display:flex;gap:14px;align-items:center;padding:22px 20px;font-weight:600;line-height:1.25}
+.trust div+div{border-left:1px solid var(--line)}
+.trust svg{width:34px;height:34px;flex:none;stroke:var(--orange);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trust small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+
+.section{padding-block:clamp(64px,9vw,120px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-title{font-size:clamp(2.4rem,5.4vw,4.6rem);margin-top:14px}
+.sec-sub{max-width:44ch;color:var(--mute)}
+
+/* services */
+.svc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);border:1.5px solid var(--ink);background:var(--paper)}
+.svc-tabs{border-right:1.5px solid var(--ink);display:flex;flex-direction:column}
+.svc-tab{display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;padding:24px 26px;border-bottom:1px solid var(--line);font-family:var(--cond);font-weight:600;font-size:24px;line-height:1.1;transition:background .2s,color .2s}
+.svc-tab:last-child{border-bottom:0}
+.svc-tab small{font-family:var(--mono);font-size:12px;font-weight:400;opacity:.6}
+.svc-tab:hover{background:#ECE9E1}
+.svc-tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.svc-tab[aria-selected=true] small{color:var(--orange);opacity:1}
+.svc-pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:440px}
+.svc-info{padding:32px 34px;display:flex;flex-direction:column}
+.svc-info h3{font-family:var(--cond);font-size:34px;font-weight:700;line-height:1.05}
+.svc-info p{color:#3E454D;margin:10px 0 18px}
+.svc-info ul{display:grid;gap:9px;font-size:15px;margin-bottom:22px}
+.svc-info li{display:flex;gap:12px}
+.svc-info li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;background:var(--orange)}
+.svc-price{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line)}
+.svc-price small{display:block;font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.svc-price b{font-family:var(--cond);font-size:34px;line-height:1}
+.svc-art{background:#E4E1DA;position:relative;overflow:hidden}
+.svc-art svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* projects */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{min-height:44px;padding:0 18px;font-weight:500;font-size:14px;box-shadow:inset 0 0 0 1.5px var(--ink);transition:background .2s,color .2s}
+.chip small{font-family:var(--mono);font-size:11px;margin-left:6px;opacity:.6}
+.chip:hover{background:#E4E1DA}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pcard{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i)*45ms);text-align:left;display:block;width:100%;background:var(--paper);border:1px solid var(--line);transition:transform .35s var(--ease),border-color .25s,box-shadow .35s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.pcard:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 20px 30px -22px rgba(20,24,28,.5)}
+.pcard .art{aspect-ratio:4/3;background:#E4E1DA;position:relative;overflow:hidden}
+.pcard .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s var(--ease)}
+.pcard:hover .art svg{transform:scale(1.06)}
+.pcard .tg{position:absolute;top:10px;left:10px;z-index:2;font-family:var(--mono);font-size:11px;background:var(--ink);color:var(--paper);padding:4px 8px;letter-spacing:.06em;text-transform:uppercase}
+.pcard .bd{padding:16px 18px 18px}
+.pcard h3{font-family:var(--cond);font-size:23px;font-weight:600;line-height:1.1}
+.pcard .sp{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed #BEB9AE;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.pcard .sp b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;border:1.5px solid var(--ink);background:var(--paper)}
+.c-in{padding:clamp(22px,3vw,40px);display:grid;gap:26px;align-content:start}
+.c-out{background:var(--blue);color:#fff;padding:clamp(22px,3vw,40px);background-image:linear-gradient(rgba(142,197,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(142,197,255,.1) 1px,transparent 1px);background-size:32px 32px}
+.fl{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;margin-bottom:10px;align-items:baseline}
+.fl output{font-family:var(--cond);font-size:34px;font-weight:700;letter-spacing:0;color:var(--ink);text-transform:none;line-height:1}
+.seg{display:flex;flex-wrap:wrap;gap:0;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.seg button{flex:1 1 auto;min-height:48px;padding:0 16px;font-weight:500;font-size:14px;transition:background .2s,color .2s}
+.seg button+button{box-shadow:inset 1.5px 0 0 var(--ink)}
+.seg button:hover{background:#E4E1DA}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button small{display:block;font-family:var(--mono);font-size:10px;opacity:.65;font-weight:400}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--orange) var(--p,30%),#CFCBC0 var(--p,30%))}
+input[type=range]::-moz-range-track{height:6px;background:#CFCBC0}
+input[type=range]::-moz-range-progress{height:6px;background:var(--orange)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;background:var(--ink);border:4px solid var(--orange);border-radius:0}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--ink);border:4px solid var(--orange);border-radius:0}
+.rng-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.tgl{display:flex;gap:14px;align-items:center;padding:14px 16px;box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;transition:box-shadow .2s;text-align:left;width:100%}
+.tgl:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tgl i{flex:none;width:24px;height:24px;box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center}
+.tgl[aria-pressed=true] i{background:var(--orange);box-shadow:none}
+.tgl[aria-pressed=true] i::after{content:"";width:10px;height:6px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.tgl span{flex:1;font-weight:500}.tgl small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tgl b{font-family:var(--mono);font-weight:500;font-size:13px;white-space:nowrap}
+.tgls{display:grid;gap:8px}
+.c-out .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--bl)}
+.total{font-family:var(--cond);font-weight:700;font-size:clamp(3rem,5.4vw,4.6rem);line-height:1;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.range{font-family:var(--mono);font-size:13px;color:var(--bl)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(142,197,255,.35);margin:22px 0;border:1px solid rgba(142,197,255,.35)}
+.kv div{background:var(--blue);padding:12px 14px}
+.kv small{display:block;font-family:var(--mono);font-size:11px;color:var(--bl);text-transform:uppercase;letter-spacing:.08em}
+.kv b{font-family:var(--cond);font-size:24px;font-weight:600}
+.bk{display:grid;gap:10px;margin-bottom:24px}
+.bk div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}
+.bk .b{grid-column:1/-1;height:4px;background:rgba(142,197,255,.25)}
+.bk .b i{display:block;height:100%;background:var(--orange);transition:width .5s var(--ease)}
+.bk span:last-child{font-family:var(--mono);font-size:13px}
+.c-out .btn{width:100%}
+.c-out .fine{font-size:12px;color:var(--bl);margin-top:12px;opacity:.85}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(6,1fr);position:relative;margin-bottom:0}
+.steps::before{content:"";position:absolute;left:0;right:0;top:28px;height:2px;background:var(--line)}
+.step{position:relative;text-align:left;padding-right:10px}
+.step i{display:grid;place-items:center;width:58px;height:58px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink);font-family:var(--mono);font-weight:500;font-style:normal;position:relative;z-index:1;transition:all .25s}
+.step span{display:block;margin-top:14px;font-family:var(--cond);font-weight:600;font-size:19px;line-height:1.1;padding-right:6px}
+.step:hover i{background:#E4E1DA}
+.step[aria-selected=true] i{background:var(--orange);color:#fff;box-shadow:none}
+.step[aria-selected=true] span{color:var(--orange-d)}
+.step-pane{margin-top:34px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1.5px solid var(--ink);background:var(--paper)}
+.step-pane .big{background:var(--ink);color:var(--paper);padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.step-pane .big b{font-family:var(--cond);font-size:clamp(4rem,9vw,7rem);line-height:.9;color:var(--orange)}
+.step-pane .big span{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.step-pane .txt{padding:30px 34px}
+.step-pane h3{font-family:var(--cond);font-size:32px;line-height:1.05}
+.step-pane p{color:#3E454D;margin:10px 0 16px;max-width:56ch}
+.step-pane ul{display:grid;gap:8px}
+.step-pane li{display:flex;gap:12px}
+.step-pane li::before{content:"✓";color:var(--orange-d);font-weight:700}
+
+/* guarantees */
+.dark{background:var(--ink);color:var(--paper)}
+.dark .tag{color:var(--orange)}
+.dark .sec-sub{color:#A5ACB4}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #3A424A}
+.nums div{padding:30px 24px 10px 0}
+.nums div+div{padding-left:24px;border-left:1px solid #3A424A}
+.nums b{font-family:var(--cond);font-size:clamp(3rem,6vw,5.2rem);line-height:.95;color:var(--orange);display:block}
+.nums span{color:#C9CED4;font-size:15px;display:block;margin-top:8px;max-width:22ch}
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.doc{border:1px solid #3A424A;padding:18px 20px;display:flex;gap:14px;align-items:center;font-weight:500}
+.doc svg{width:30px;height:30px;flex:none;stroke:var(--orange);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.faq{border-top:1.5px solid var(--ink);max-width:920px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--cond);font-size:clamp(1.3rem,2.2vw,1.7rem);font-weight:600;line-height:1.15}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:30px;font-weight:400;color:var(--orange);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 56px 24px 0;color:#3E454D;max-width:64ch}
+
+/* contacts */
+.cgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px)}
+.clist{margin-top:28px;border-top:1.5px solid var(--ink)}
+.clist div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.clist dt{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.clist dd{font-weight:500}.clist small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.form{background:var(--paper);border:1.5px solid var(--ink);padding:clamp(22px,3vw,38px)}
+.form h3{font-family:var(--cond);font-size:32px;line-height:1.05;margin-bottom:6px}
+.form>p{color:var(--mute);font-size:14px;margin-bottom:20px}
+.fld{margin-bottom:16px}
+.fld>label,.fld>.lab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.err{color:#C4380A;text-transform:none;letter-spacing:0}
+.inp{width:100%;min-height:54px;padding:0 16px;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-size:16px}
+textarea.inp{padding:14px 16px;min-height:96px;resize:vertical}
+.inp:focus{outline:none;border-color:var(--ink)}.inp.bad{border-color:#C4380A}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{min-height:44px;padding:0 16px;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff;font-weight:500;font-size:14px;transition:all .2s}
+.pill:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:none}
+.ctx{background:#FFE9DB;border-left:4px solid var(--orange);padding:10px 14px;font-size:14px;margin-bottom:16px;font-weight:500}
+.form .btn{width:100%}
+.fine{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+.done{text-align:center;padding:30px 10px}
+.done i{display:grid;place-items:center;width:78px;height:78px;margin:0 auto 20px;background:var(--orange)}
+.done svg{width:36px;height:36px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.done h3{font-family:var(--cond);font-size:34px;margin-bottom:8px}
+.done p{color:#3E454D;max-width:38ch;margin:0 auto 18px}
+footer{background:var(--ink);color:#A5ACB4;padding-block:40px 44px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .logo{color:var(--paper);font-size:24px}
+
+/* layers */
+.overlay{position:fixed;inset:0;background:rgba(14,20,26,.62);opacity:0;pointer-events:none;transition:opacity .35s;z-index:80}
+.overlay.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;z-index:90;left:50%;top:50%;background:var(--paper);transform:translate(-50%,-46%);opacity:0;visibility:hidden;transition:transform .5s var(--ease),opacity .3s,visibility 0s linear .5s;max-height:92vh;display:flex;flex-direction:column;border:1.5px solid var(--ink)}
+.modal.on{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition:transform .5s var(--ease),opacity .3s,visibility 0s}
+#pm{width:min(980px,calc(100vw - 28px))}
+#lead{width:min(560px,calc(100vw - 28px))}
+.x{position:absolute;top:10px;right:10px;z-index:5;width:44px;height:44px;display:grid;place-items:center;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.x:hover{background:var(--ink);color:var(--paper)}
+.x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none}
+.pm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:auto}
+.pm-art{background:#E4E1DA;position:relative;min-height:380px}
+.pm-art svg{position:absolute;inset:0;width:100%;height:100%}
+.pm-info{padding:34px 34px 30px}
+.pm-info h2{font-family:var(--cond);font-size:clamp(2rem,3.6vw,2.8rem);line-height:1;margin:10px 0 12px;padding-right:40px}
+.pm-info p{color:#3E454D;margin-bottom:18px}
+.pm-spec{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px}
+.pm-spec div{background:var(--paper);padding:12px 14px;font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.pm-spec b{display:block;font-family:var(--cond);font-size:22px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:600}
+.pm-info .btn{width:100%}
+#lead .form{border:0;padding:34px 30px 28px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);z-index:120;background:var(--ink);color:var(--paper);padding:14px 24px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s,transform .5s var(--ease);max-width:calc(100vw - 24px);text-align:center;border-left:4px solid var(--orange)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mbar{display:none}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+#services,#projects,#calc,#process,#guarantee,#contacts{scroll-margin-top:var(--hh)}
+
+@media(max-width:1060px){
+  .nav,.phone{display:none}.burger{display:grid}
+  .nav-open .nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:6px var(--pad) 16px;border-bottom:1px solid var(--line)}
+  .nav-open .nav a{padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--cond);font-size:24px;font-weight:600}
+  .hero-grid{grid-template-columns:1fr}
+  .bp{aspect-ratio:4/3.4}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc{grid-template-columns:1fr}
+  .svc-tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1.5px solid var(--ink);scrollbar-width:none}
+  .svc-tab{flex:none;border-bottom:0;border-right:1px solid var(--line);padding:18px 20px;font-size:20px}
+  .calc,.cgrid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(6,minmax(120px,1fr));overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .nums{grid-template-columns:repeat(2,1fr)}.nums div:nth-child(3){padding-left:0;border-left:0}.nums div:nth-child(n+3){border-top:1px solid #3A424A;margin-top:20px}
+  .docs{grid-template-columns:repeat(2,1fr)}
+  .trust .wrap{grid-template-columns:repeat(2,1fr)}.trust div:nth-child(3){border-left:0}.trust div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:700px){
+  :root{--hh:62px}
+  .strip .wrap{justify-content:center}.strip .wrap span:nth-child(2){display:none}
+  .logo{font-size:24px}.logo svg{width:30px;height:30px}
+  .hdr-r .btn{display:none}
+  .hero-cta .btn{flex:1 1 100%}
+  .stats{grid-template-columns:repeat(3,1fr);gap:10px}
+  .svc-pane{grid-template-columns:1fr}.svc-art{min-height:240px;order:-1}.svc-info{padding:24px 22px}
+  .pgrid{gap:14px 12px}.pcard h3{font-size:19px}.pcard .bd{padding:12px}.pcard .sp{grid-template-columns:1fr 1fr;font-size:11px}.pcard .sp div:last-child{grid-column:1/-1}
+  .step-pane{grid-template-columns:1fr}.step-pane .txt{padding:24px 22px}
+  .kv{grid-template-columns:1fr 1fr}
+  .tgl b{display:none}
+  .nums{grid-template-columns:1fr 1fr}.docs{grid-template-columns:1fr}
+  .trust div{padding:16px 12px;font-size:14px;flex-direction:column;align-items:flex-start;gap:8px}
+  .faq p{padding-right:0}
+  .modal{top:auto;bottom:0;left:0;width:100%!important;max-height:94vh;transform:translateY(102%);border-bottom:0}
+  .modal.on{transform:none}
+  .pm-grid{grid-template-columns:1fr}.pm-art{min-height:240px}.pm-info{padding:24px 20px}
+  #lead .form{padding:26px 20px}
+  .clist div{grid-template-columns:1fr;gap:2px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(239,237,232,.96);border-top:1.5px solid var(--ink);backdrop-filter:blur(10px)}
+  .mbar .btn{min-height:50px;padding:0 10px;font-size:14px}
+  footer{padding-bottom:100px}.toast{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln{stroke-dashoffset:0!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span><b>●</b> Выезд инженера — бесплатно</span><span>Фиксированная цена в договоре</span><span>Денвер и пригороды</span></div></div>
+<header class="site-header" id="hdr">
+  <div class="wrap hdr">
+    <a class="logo" href="#top" aria-label="ВЕРСТА — на главную">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#14181C"/><path d="M8 30L20 8l12 22" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="miter"/><path d="M8 34h24" stroke="#FF6A13" stroke-width="4"/></svg>ВЕРСТА
+    </a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#calc">Калькулятор</a><a href="#process">Этапы</a><a href="#guarantee">Гарантии</a><a href="#contacts">Контакты</a>
+    </nav>
+    <div class="hdr-r">
+      <span class="phone">+1 (303) 000-0000</span>
+      <button class="btn sm" data-lead="Заявка с сайта">Оставить заявку</button>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="tag">Строительная компания · с 2009 года</p>
+        <h1 class="h" id="h1">Строим дома, которые стоят <u>по смете</u></h1>
+        <p class="lede">Проектируем и строим коттеджи, бани и коммерческие объекты, делаем ремонт квартир. Цена и сроки фиксируются в договоре — и не меняются по ходу работ.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#calc">Рассчитать стоимость <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn line" href="#projects">Смотреть проекты</a>
+        </div>
+        <div class="stats">
+          <div><b>15</b><span>лет на рынке</span></div>
+          <div><b>412</b><span>сданных объектов</span></div>
+          <div><b>10</b><span>лет гарантии на конструктив</span></div>
+        </div>
+      </div>
+      <div class="bp" role="img" aria-label="Чертёж дома «Сосна» с размерами">
+        <span class="corner">ЛИСТ 01 · ИЗОМЕТРИЯ</span>
+        <div id="heroArt"></div>
+        <div class="cap"><span>Проект <b>«Сосна»</b> · 148 м² · газобетон</span><span>М 1:100</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust"><div class="wrap">
+    <div><svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></svg><span>Членство в СРО<small>допуск к работам</small></span></div>
+    <div><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="20" rx="1"/><path d="M5 12h22M12 18h8M12 22h5"/></svg><span>Фикс-цена<small>без доплат по ходу</small></span></div>
+    <div><svg viewBox="0 0 32 32"><path d="M8 4h12l6 6v18H8z"/><path d="M20 4v6h6M12 16h10M12 21h10"/></svg><span>Договор и график<small>с датами по этапам</small></span></div>
+    <div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg><span>Гарантия 10 лет<small>на несущие конструкции</small></span></div>
+  </div></div>
+
+  <section class="section" id="services" aria-labelledby="svT">
+    <div class="wrap">
+      <div class="sec-head rv"><div><p class="tag">Услуги</p><h2 class="h sec-title" id="svT">Что мы строим</h2></div><p class="sec-sub">Выберите направление — покажем, что входит в работу и от какой цены мы начинаем.</p></div>
+      <div class="svc rv">
+        <div class="svc-tabs" id="svcTabs" role="tablist" aria-label="Услуги" aria-orientation="vertical"></div>
+        <div class="svc-pane" id="svcPane" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" style="background:var(--paper);border-block:1px solid var(--line)" aria-labelledby="prT">
+    <div class="wrap">
+      <div class="sec-head rv"><div><p class="tag">Проекты</p><h2 class="h sec-title" id="prT">Наши работы</h2></div><p class="sec-sub">Нажмите на карточку — увидите параметры, сроки и стоимость. Любой проект можно адаптировать под участок.</p></div>
+      <div class="chips" id="pChips" role="group" aria-label="Тип проекта"></div>
+      <div class="pgrid" id="pGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="calc" aria-labelledby="clT">
+    <div class="wrap">
+      <div class="sec-head rv"><div><p class="tag">Калькулятор</p><h2 class="h sec-title" id="clT">Прикиньте бюджет за минуту</h2></div><p class="sec-sub">Ориентировочный расчёт. Точную смету составим после выезда инженера — бесплатно.</p></div>
+      <div class="calc rv">
+        <div class="c-in">
+          <div><div class="fl">Что строим</div><div class="seg" id="cType" role="group" aria-label="Тип работ"></div></div>
+          <div><div class="fl"><span>Площадь</span><output id="areaOut" for="area">150 м²</output></div><input type="range" id="area" min="60" max="400" step="5" value="150" aria-label="Площадь, м²"><div class="rng-l"><span id="aMin">60</span><span id="aMax">400</span></div></div>
+          <div id="wallBox"><div class="fl">Материал стен</div><div class="seg" id="cWall" role="group" aria-label="Материал стен"></div></div>
+          <div><div class="fl">Комплектация</div><div class="seg" id="cLevel" role="group" aria-label="Комплектация"></div></div>
+          <div class="tgls" id="extras"></div>
+        </div>
+        <div class="c-out" aria-live="polite">
+          <p class="lbl">Ориентировочная стоимость</p>
+          <div class="total" id="total">—</div>
+          <p class="range" id="rangeTxt"></p>
+          <div class="kv"><div><small>Цена за м²</small><b id="perM">—</b></div><div><small>Срок работ</small><b id="dur">—</b></div></div>
+          <div class="bk" id="bk"></div>
+          <button class="btn" id="calcLead">Получить подробную смету</button>
+          <p class="fine">Оплата по этапам: 20% аванс, 30%, 30%, 20% при сдаче. Расчёт не является офертой.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process" style="background:var(--paper);border-block:1px solid var(--line)" aria-labelledby="pcT">
+    <div class="wrap">
+      <div class="sec-head rv"><div><p class="tag">Этапы</p><h2 class="h sec-title" id="pcT">Как мы работаем</h2></div><p class="sec-sub">Шесть шагов от заявки до ключей. На каждом — понятный результат и срок.</p></div>
+      <div class="steps rv" id="steps" role="tablist" aria-label="Этапы работы"></div>
+      <div class="step-pane rv" id="stepPane" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section class="section dark" id="guarantee" aria-labelledby="gT">
+    <div class="wrap">
+      <div class="sec-head rv"><div><p class="tag">Гарантии</p><h2 class="h sec-title" id="gT">Всё — на бумаге</h2></div><p class="sec-sub">Условия мы прописываем в договоре, а не обещаем на словах.</p></div>
+      <div class="nums rv">
+        <div><b>10 лет</b><span>гарантия на несущие конструкции</span></div>
+        <div><b>0 ₽</b><span>доплат сверх сметы по нашей вине</span></div>
+        <div><b>24 ч</b><span>на ответ по гарантийной заявке</span></div>
+        <div><b>5 дн.</b><span>максимальный срок устранения недочётов</span></div>
+      </div>
+      <div class="docs rv">
+        <div class="doc"><svg viewBox="0 0 32 32"><path d="M8 4h12l6 6v18H8z"/><path d="M20 4v6h6M12 16h10M12 21h10"/></svg>Договор с графиком</div>
+        <div class="doc"><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="20"/><path d="M5 12h22M12 18h8M12 22h5"/></svg>Детальная смета</div>
+        <div class="doc"><svg viewBox="0 0 32 32"><path d="M6 26V8h20v18zM6 14h20M12 8v18"/></svg>Акты скрытых работ</div>
+        <div class="doc"><svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></svg>Гарантийный паспорт</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="fqT">
+    <div class="wrap">
+      <div class="sec-head rv"><div><p class="tag">Вопросы</p><h2 class="h sec-title" id="fqT">Частые вопросы</h2></div></div>
+      <div class="faq rv">
+        <details open><summary>Может ли цена вырасти в процессе стройки?</summary><p>Нет. После подписания сметы стоимость работ и материалов фиксируется в договоре. Увеличить её можно только по вашей инициативе — например, если вы решили изменить планировку.</p></details>
+        <details><summary>Сколько времени занимает подготовка проекта?</summary><p>Типовой проект адаптируем за 7–10 дней, индивидуальный — 3–5 недель. Параллельно готовим смету, чтобы к подписанию договора вы знали точную сумму.</p></details>
+        <details><summary>Работаете ли вы с материнским капиталом и ипотекой?</summary><p>Да. Помогаем собрать документы для банка и оформить поэтапное финансирование: платежи привязаны к принятым этапам работ.</p></details>
+        <details><summary>Можно ли приезжать на объект и контролировать работы?</summary><p>Конечно. На каждом объекте есть прораб на связи и фотоотчёт раз в неделю. Скрытые работы вы принимаете лично или вместе с независимым экспертом.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts" style="background:var(--paper);border-top:1px solid var(--line)" aria-labelledby="ctT">
+    <div class="wrap cgrid">
+      <div class="rv">
+        <p class="tag">Контакты</p>
+        <h2 class="h sec-title" id="ctT">Обсудим ваш объект</h2>
+        <dl class="clist">
+          <div><dt>Офис</dt><dd>Денвер, 21 Industrial Way, офис 4<small>парковка во дворе, вход с улицы</small></dd></div>
+          <div><dt>Телефон</dt><dd>+1 (303) 000-0000<small>info@versta.example</small></dd></div>
+          <div><dt>Часы</dt><dd>Пн–Пт 9:00–19:00, Сб 10:00–16:00<small>заявки с сайта принимаем круглосуточно</small></dd></div>
+          <div><dt>Выезд</dt><dd>Бесплатно в радиусе 60 км от центра города</dd></div>
+        </dl>
+      </div>
+      <div class="rv"><div class="form" id="inlineForm"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span class="logo"><svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true"><rect width="40" height="40" fill="#FF6A13"/><path d="M8 30L20 8l12 22" fill="none" stroke="#14181C" stroke-width="4"/></svg>ВЕРСТА</span><span>© 2026 ВЕРСТА. Демо-сайт: компания, адрес, цены и проекты вымышлены, заявки не отправляются.</span></div></footer>
+
+<div class="mbar"><a class="btn line" href="#calc">Калькулятор</a><button class="btn" data-lead="Заявка с сайта">Оставить заявку</button></div>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmT" inert></div>
+<div class="modal" id="lead" role="dialog" aria-modal="true" aria-labelledby="leadT" inert><button class="x" data-close aria-label="Закрыть"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button><div class="form" id="leadForm"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+document.documentElement.classList.add('js');
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const nf=new Intl.NumberFormat('ru-RU');
+const fmt=n=>nf.format(Math.round(n))+' ₽';
+const mln=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' млн ₽':fmt(n);
+
+/* ================= изометрия ================= */
+const rgb=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+const mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const LINE='#8EC5FF';
+function scene(type,o={}){
+  const S=16,line=o.mode==='line';
+  const pal={wall:'#E8DFCF',roof:'#4A545E',glass:'#9FC4DA',ground:'#D4D8C3',wood:'#B98A5A',door:'#7A4B2A',...(o.pal||{})};
+  const P=(x,y,z)=>[(x-y)*.866*S,(x+y)*.5*S-z*S];
+  const out=[],all=[];let k=0;
+  const poly=(pp,fill,stroke='rgba(20,24,28,.4)',sw=.7)=>{
+    pp.forEach(p=>all.push(p));
+    const pts=pp.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    out.push(line?`<polygon class="ln" style="--k:${k++}" pathLength="1" points="${pts}" stroke="${LINE}" stroke-width="1.3" stroke-linejoin="round"/>`:`<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`);
+  };
+  const box=(x,y,z,w,d,h,c,{top=true}={})=>{
+    poly([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)],c);
+    poly([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)],mix(c,'#000000',.22));
+    if(top)poly([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],mix(c,'#ffffff',.28));
+  };
+  const wL=(xa,xb,yp,za,zb,c=pal.glass)=>poly([P(xa,yp,za),P(xb,yp,za),P(xb,yp,zb),P(xa,yp,zb)],c,'rgba(20,24,28,.55)',.8);
+  const wR=(xp,ya,yb,za,zb,c=mix(pal.glass,'#000000',.28))=>poly([P(xp,ya,za),P(xp,yb,za),P(xp,yb,zb),P(xp,ya,zb)],c,'rgba(20,24,28,.55)',.8);
+  const ground=(x0,y0,x1,y1)=>poly([P(x0,y0,0),P(x1,y0,0),P(x1,y1,0),P(x0,y1,0)],pal.ground,'rgba(20,24,28,.12)',.5);
+  const gable=(x,y,w,d,h,rh,mid)=>{
+    const e=.55,hy=y+d/2;
+    poly([P(x-e,y-e,h-.3),P(x+w+e,y-e,h-.3),P(x+w+e,hy,h+rh),P(x-e,hy,h+rh)],mix(pal.roof,'#000000',.25));
+    mid&&mid();
+    box(x,y,0,w,d,h,pal.wall,{top:false});
+    poly([P(x+w,y,h),P(x+w,y+d,h),P(x+w,hy,h+rh)],mix(pal.wall,'#000000',.22));
+    poly([P(x-e,y+d+e,h-.3),P(x+w+e,y+d+e,h-.3),P(x+w+e,hy,h+rh),P(x-e,hy,h+rh)],pal.roof);
+  };
+  let extra='',bx={w:0,d:0,h:0};
+  if(type==='gable'){
+    const w=10,d=7,h=4,rh=2.8;bx={w,d,h:h+rh};
+    ground(-5.5,-2.5,w+3,d+3);
+    box(-4.5,2,0,4.5,5,2.8,mix(pal.wall,'#000000',.06));
+    poly([P(-4.9,1.6,2.8),P(.2,1.6,2.8),P(.2,7.4,2.8),P(-4.9,7.4,2.8)],mix(pal.roof,'#000000',.1));
+    wL(-3.6,-1,7,.2,2.4,mix(pal.wall,'#000000',.2));
+    gable(0,0,w,d,h,rh,()=>box(7.2,1.2,h+.9,.9,.9,2.9,mix('#B5563B','#000000',.05)));
+    box(1.2,d,0,1.4,.001,2.6,pal.door,{top:false});wL(1.2,2.6,d,0,2.6,pal.door);
+    wL(3.6,5.4,d,1.2,3,pal.glass);wL(6.4,8.2,d,1.2,3,pal.glass);
+    wR(w,1.4,3,1.2,3);wR(w,4.2,5.8,1.2,3);
+  }else if(type==='modern'){
+    const w=12,d=7;bx={w,d,h:6.5};
+    ground(-2.5,-2.5,w+3,d+3);
+    box(0,0,0,w,d,3,pal.wall);
+    box(-.4,-.4,3,w+.8,d+.8,.25,'#2B3138');
+    box(2.4,.4,3.25,9,6.2,3.1,pal.wood);
+    box(2,0,6.35,10,7,.28,'#2B3138');
+    wL(1,5.2,d,.35,2.7);wL(5.8,7.2,d,.35,2.7,pal.door);wL(7.9,11,d,.35,2.7);
+    wL(3.2,6.2,6.6,4,6);wL(6.5,8.2,6.6,4,6);wL(8.5,10.8,6.6,4,6);
+    wR(w,1,3.4,.35,2.7);wR(w,4,6.2,.35,2.7);wR(11.4,1.4,3.2,4,6);wR(11.4,3.8,5.8,4,6);
+  }else if(type==='bath'){
+    const w=6,d=5,h=2.8,rh=2.4;bx={w,d,h:h+rh+1};
+    ground(-2.5,-2.5,w+4.5,d+3);
+    poly([P(w,.8,.4),P(w+2.4,.8,.4),P(w+2.4,4.4,.4),P(w,4.4,.4)],mix(pal.wood,'#ffffff',.15));
+    poly([P(w,4.4,0),P(w+2.4,4.4,0),P(w+2.4,4.4,.4),P(w,4.4,.4)],pal.wood);
+    gable(0,0,w,d,h,rh,()=>box(4,1,h+.4,.8,.8,2.6,'#8A8F96'));
+    wL(1,2.3,d,0,2.3,pal.door);wL(3.2,5,d,1,2.2);wR(w,1,2.2,1,2.2);wR(w,2.8,4,1,2.2);
+    if(!line)extra=[[1,-10,.35],[5,-16,.28],[9,-24,.2]].map(([a,b,c])=>{const p=P(4.4,1.4,h+rh+1+a*.7);return `<circle cx="${(p[0]+a*2).toFixed(1)}" cy="${(p[1]).toFixed(1)}" r="${(4+a).toFixed(1)}" fill="#fff" opacity="${c}"/>`}).join('');
+  }else if(type==='office'){
+    const w=9,d=7;bx={w,d,h:10};
+    ground(-3,-3,w+3,d+3);
+    box(-1,-1,0,11,9,1.3,'#9AA3AB');
+    box(0,0,1.3,w,d,8,pal.wall);
+    box(2,1,9.3,3,2.4,1.2,'#5C656E');
+    for(let r=0;r<6;r++)for(let c=0;c<5;c++)wL(.7+c*1.65,1.9+c*1.65,d,2+r*1.2,2.9+r*1.2);
+    for(let r=0;r<6;r++)for(let c=0;c<4;c++)wR(w,.7+c*1.6,1.9+c*1.6,2+r*1.2,2.9+r*1.2);
+    wL(3.4,5.6,d,.3,1.2,mix(pal.glass,'#ffffff',.2));
+  }
+  if(o.dims&&bx.w){
+    const t=(a,b,txt,rot,dx=0,dy=-6)=>{
+      all.push(a,b);const mx=(a[0]+b[0])/2+dx,my=(a[1]+b[1])/2+dy;
+      return `<g stroke="${LINE}" stroke-width="1" fill="${LINE}"><path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}" class="ln" style="--k:${k+8}" pathLength="1"/><circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="2"/><circle cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="2"/><text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" stroke="none" transform="rotate(${rot} ${mx.toFixed(1)} ${my.toFixed(1)})">${txt}</text></g>`;
+    };
+    extra+=t(P(0,bx.d+1.5,0),P(bx.w,bx.d+1.5,0),`${bx.w.toFixed(1).replace('.',',')} м`,30)
+        +t(P(bx.w+1.5,0,0),P(bx.w+1.5,bx.d,0),`${bx.d.toFixed(1).replace('.',',')} м`,-30)
+        +t(P(-1.2,bx.d+.4,0),P(-1.2,bx.d+.4,bx.h),`${bx.h.toFixed(1).replace('.',',')} м`,-90,-6,0);
+  }
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),pad=12;
+  const x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,W=Math.max(...xs)-x0+pad,H=Math.max(...ys)-y0+pad;
+  return `<svg viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${W.toFixed(0)} ${H.toFixed(0)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${line?'':`<ellipse cx="${(x0+W/2).toFixed(0)}" cy="${(y0+H-pad-4).toFixed(0)}" rx="${(W*.4).toFixed(0)}" ry="8" fill="#14181C" opacity=".1"/>`}${out.join('')}${extra}</svg>`;
+}
+function plan(o={}){
+  const f=o.floors||['#EDE4D3','#E9E4DA','#DDE3E6','#E6EBEF','#EFE6DD'],W='#232A31';
+  const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+  const gap=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#F3F0E8"/>`;
+  const arc=(x,y,r,d)=>`<path d="${d}" fill="none" stroke="#232A31" stroke-width="1.200"/>`;
+  const T=(x,y,t)=>`<text x="${x}" y="${y}" font-family="IBM Plex Mono,monospace" font-size="9" fill="#69707A" text-anchor="middle">${t}</text>`;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <g transform="translate(0 4)">
+  ${R(40,40,200,130,f[0])}${R(240,40,120,100,f[1])}${R(240,140,120,120,f[2])}${R(40,170,90,90,f[3])}${R(130,170,110,90,f[4])}
+  <g fill="#8A9AA6"><rect x="60" y="62" width="96" height="34" rx="7"/><rect x="62" y="64" width="26" height="30" rx="5" fill="#9DACB7"/><rect x="92" y="64" width="26" height="30" rx="5" fill="#9DACB7"/><rect x="122" y="64" width="32" height="30" rx="5" fill="#9DACB7"/></g>
+  <rect x="86" y="116" width="52" height="30" rx="3" fill="#C9B79A"/><rect x="196" y="56" width="30" height="62" fill="#3A444D"/>
+  <g fill="#CFC8BA" stroke="#232A31" stroke-width=".8"><rect x="250" y="50" width="100" height="18"/><rect x="332" y="68" width="18" height="62"/></g><circle cx="270" cy="59" r="5" fill="#fff" stroke="#232A31" stroke-width=".8"/><g fill="#232A31"><circle cx="300" cy="59" r="3"/><circle cx="312" cy="59" r="3"/><circle cx="324" cy="59" r="3"/></g>
+  <rect x="268" y="172" width="74" height="80" fill="#fff" stroke="#232A31" stroke-width=".8"/><rect x="272" y="176" width="30" height="16" fill="#D8DEE3"/><rect x="308" y="176" width="30" height="16" fill="#D8DEE3"/><rect x="250" y="150" width="26" height="18" fill="#B98A5A" stroke="#232A31" stroke-width=".8"/>
+  <rect x="140" y="182" width="64" height="26" rx="12" fill="#fff" stroke="#232A31" stroke-width="1"/><circle cx="222" cy="242" r="9" fill="#fff" stroke="#232A31" stroke-width="1"/><rect x="146" y="232" width="34" height="14" fill="#fff" stroke="#232A31" stroke-width=".8"/>
+  <rect x="48" y="180" width="30" height="74" fill="#B98A5A" stroke="#232A31" stroke-width=".8"/>
+  ${gap(70,167,34,7)}${gap(237,70,7,34)}${gap(296,137,36,7)}${gap(127,192,7,30)}${gap(54,257,36,7)}
+  <path d="M70 170q16-24 34 0" fill="none" stroke="#232A31" stroke-width="1"/><path d="M240 70q-26 16 0 34" fill="none" stroke="#232A31" stroke-width="1"/><path d="M296 140q18-22 36 0" fill="none" stroke="#232A31" stroke-width="1"/><path d="M130 192q-24 14 0 30" fill="none" stroke="#232A31" stroke-width="1"/><path d="M54 260q18 20 36 0" fill="none" stroke="#232A31" stroke-width="1"/>
+  <g fill="none" stroke="${W}" stroke-width="6" stroke-linejoin="miter"><path d="M40 40H360V260H40Z"/><path d="M240 40V140M240 140V260M360 140H240M40 170H240M130 170V260"/></g>
+  ${gap(70,167,34,6)}${gap(237,70,6,34)}${gap(296,137,36,6)}${gap(127,192,6,30)}${gap(54,257,36,6)}
+  ${T(140,158,'ГОСТИНАЯ 24,6')}${T(300,122,'КУХНЯ 11,2')}${T(300,236,'СПАЛЬНЯ 14,0')}${T(85,264+0,'')}${T(185,226,'С/У 4,6')}
+  </g></svg>`;
+}
+const art=(k,pal)=>k==='plan'?plan(pal):scene(k,{pal});
+
+/* ================= данные ================= */
+const PROJECTS=[
+ {id:'p1',cat:'house',art:'gable',pal:{wall:'#E8DFCF',roof:'#4A545E'},name:'Дом «Сосна»',m:148,t:'7 мес.',price:9800000,mat:'Газобетон',desc:'Двухскатный дом с гаражом и террасой. Три спальни, просторная кухня-гостиная и свет на обе стороны. Хороший выбор для постоянного проживания.'},
+ {id:'p2',cat:'house',art:'modern',pal:{wall:'#EDEBE6',wood:'#9A6B43'},name:'Дом «Лофт»',m:186,t:'9 мес.',price:12400000,mat:'Газобетон + дерево',desc:'Современный дом с плоской кровлей и панорамными окнами. Второй этаж облицован термодревесиной, первый — штукатурка.'},
+ {id:'p3',cat:'bath',art:'bath',pal:{wall:'#C69C6D',roof:'#3C444C'},name:'Баня «Берёзка»',m:42,t:'2,5 мес.',price:2200000,mat:'Брус',desc:'Баня из профилированного бруса с парной, душевой и комнатой отдыха. Кирпичная печь-каменка и веранда.'},
+ {id:'p4',cat:'house',art:'gable',pal:{wall:'#B5563B',roof:'#2F3740',ground:'#CBD1BA'},name:'Дом «Кирпичный»',m:210,t:'10 мес.',price:14200000,mat:'Кирпич',desc:'Классический двухэтажный дом из облицовочного кирпича. Камин, гараж на две машины, тёплые полы по всему дому.'},
+ {id:'p5',cat:'flat',art:'plan',pal:{},name:'Квартира 64 м²',m:64,t:'3,5 мес.',price:3400000,mat:'Капремонт',desc:'Капитальный ремонт трёшки: перепланировка, замена электрики и сантехники, выравнивание стен и тёплые полы.'},
+ {id:'p6',cat:'com',art:'office',pal:{wall:'#C8D2D9',glass:'#7FB0D0'},name:'БЦ «Грань»',m:1800,t:'14 мес.',price:142000000,mat:'Монолит + стекло',desc:'Малоэтажный бизнес-центр с панорамным остеклением, подземной парковкой и вентилируемым фасадом.'},
+ {id:'p7',cat:'house',art:'modern',pal:{wall:'#2F3740',wood:'#C79A63',ground:'#C9CFB8'},name:'Резиденция «Террас»',m:240,t:'11 мес.',price:16800000,mat:'Каркас + камень',desc:'Дом с террасами и большими окнами в пол. Тёмный фасад, тёплое дерево в деталях и открытая планировка.'},
+ {id:'p8',cat:'flat',art:'plan',pal:{floors:['#E4D8C4','#DDE0D5','#D5DDE2','#E9E6DC','#E0D9E2']},name:'Студия 38 м²',m:38,t:'2 мес.',price:2600000,mat:'Дизайнерский ремонт',desc:'Дизайнерский ремонт студии под ключ: мебель на заказ, скрытая подсветка и умная электрика.'},
+];
+const PCATS=[['all','Все'],['house','Дома'],['bath','Бани'],['flat','Ремонт'],['com','Коммерция']];
+const CATN={house:'Дом',bath:'Баня',flat:'Ремонт',com:'Коммерция'};
+
+const SERVICES=[
+ {k:'house',n:'Коттеджи под ключ',sm:'от 38 000 ₽/м²',art:'gable',pal:{},t:'Проектируем и строим дома от фундамента до чистовой отделки',l:['Типовой или индивидуальный проект','Фундамент, стены, кровля, окна','Инженерные сети и отопление','Отделка и благоустройство участка'],pr:'от 5,7 млн ₽',pn:'дом 150 м²'},
+ {k:'bath',n:'Бани и дачные дома',sm:'от 34 000 ₽/м²',art:'bath',pal:{wall:'#C69C6D'},t:'Компактные объекты для отдыха — быстро и без лишних затрат',l:['Брус, каркас или сруб на выбор','Парная, веранда, комната отдыха','Печь, дымоход и вентиляция','Срок от 6 недель'],pr:'от 1,7 млн ₽',pn:'баня 50 м²'},
+ {k:'flat',n:'Ремонт квартир',sm:'от 21 000 ₽/м²',art:'plan',pal:{},t:'От косметики до капитального и дизайнерского ремонта',l:['Обмеры и дизайн-проект','Электрика, сантехника, стяжка','Чистовая отделка и монтаж','Уборка и сдача по акту'],pr:'от 1,4 млн ₽',pn:'квартира 65 м²'},
+ {k:'com',n:'Коммерческие объекты',sm:'по смете',art:'office',pal:{wall:'#C8D2D9',glass:'#7FB0D0'},t:'Офисы, склады, магазины и малоэтажные здания',l:['Генподряд на весь объект','Согласования и разрешения','Строительный контроль','Сдача в эксплуатацию'],pr:'по запросу',pn:'смета за 5 дней'},
+];
+
+/* ================= услуги ================= */
+let sv=0;
+function paintSvc(){
+  $('#svcTabs').innerHTML=SERVICES.map((s,i)=>`<button class="svc-tab" role="tab" id="svt${i}" aria-selected="${i===sv}" aria-controls="svcPane" tabindex="${i===sv?0:-1}" data-i="${i}">${s.n}<small>${s.sm}</small></button>`).join('');
+  const s=SERVICES[sv];
+  $('#svcPane').setAttribute('aria-labelledby','svt'+sv);
+  $('#svcPane').innerHTML=`<div class="svc-info"><h3>${s.n}</h3><p>${s.t}.</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="svc-price"><div><small>${s.pn}</small><b>${s.pr}</b></div><button class="btn sm" data-lead="Услуга: ${s.n}">Обсудить</button></div></div><div class="svc-art">${art(s.art,s.pal)}</div>`;
+}
+$('#svcTabs').addEventListener('click',e=>{const b=e.target.closest('.svc-tab');if(!b)return;sv=+b.dataset.i;paintSvc()});
+$('#svcTabs').addEventListener('keydown',e=>{
+  const n=SERVICES.length;let i=null;
+  if(e.key==='ArrowDown'||e.key==='ArrowRight')i=(sv+1)%n;if(e.key==='ArrowUp'||e.key==='ArrowLeft')i=(sv-1+n)%n;
+  if(i!==null){e.preventDefault();sv=i;paintSvc();$('#svt'+sv).focus()}
+});
+
+/* ================= проекты ================= */
+let pc='all';
+function paintProjects(){
+  $('#pChips').innerHTML=PCATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${pc===k}">${n}<small>${k==='all'?PROJECTS.length:PROJECTS.filter(p=>p.cat===k).length}</small></button>`).join('');
+  const list=PROJECTS.filter(p=>pc==='all'||p.cat===pc);
+  $('#pGrid').innerHTML=list.map((p,i)=>`<button class="pcard" style="--i:${i}" data-p="${p.id}" aria-label="Открыть проект: ${p.name}"><div class="art"><span class="tg">${CATN[p.cat]}</span>${art(p.art,p.pal)}</div><div class="bd"><h3>${p.name}</h3><div class="sp"><div>Площадь<b>${nf.format(p.m)} м²</b></div><div>Срок<b>${p.t}</b></div><div>Цена<b>${mln(p.price)}</b></div></div></div></button>`).join('');
+}
+$('#pChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pc=b.dataset.c;paintProjects();$(`.chip[data-c="${pc}"]`).focus({preventScroll:true})});
+$('#pGrid').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)openProject(b.dataset.p,b)});
+
+/* ================= калькулятор ================= */
+const TYPES={
+ house:{n:'Дом',base:38000,min:60,max:400,def:150,walls:true,lv:[['Коробка',.5,.55],['Под отделку',.78,.8],['Под ключ',1,1]],
+  items:[['Фундамент',.13,0],['Стены и перекрытия',.3,0],['Кровля',.14,0],['Окна и двери',.09,0],['Инженерные сети',.14,1],['Отделка',.2,2]]},
+ bath:{n:'Баня / дача',base:34000,min:20,max:120,def:50,walls:true,lv:[['Коробка',.5,.55],['Под отделку',.78,.8],['Под ключ',1,1]],
+  items:[['Фундамент',.14,0],['Стены и перекрытия',.32,0],['Кровля',.15,0],['Окна и двери',.09,0],['Печь и инженерия',.12,1],['Отделка',.18,2]]},
+ flat:{n:'Ремонт квартиры',base:21000,min:25,max:200,def:65,walls:false,lv:[['Косметический',.55,.6],['Капитальный',1,1],['Дизайнерский',1.55,1.3]],
+  items:[['Демонтаж и подготовка',.1,0],['Черновые работы',.26,0],['Электрика и сантехника',.22,0],['Чистовая отделка',.32,0],['Монтаж и уборка',.1,0]]},
+};
+const WALLS=[['Газобетон',1],['Брус',1.12],['Каркас',.88],['Кирпич',1.3]];
+const EXTRAS={house:[['design','Дизайн-проект','архитектурное решение и 3D',m=>900*m,'+900 ₽/м²'],['land','Благоустройство участка','дорожки, ограждение, газон',()=>380000,'+380 000 ₽']],
+ bath:[['land','Благоустройство участка','дорожки и площадка',()=>180000,'+180 000 ₽']],
+ flat:[['design','Дизайн-проект','обмеры, проект и 3D',m=>1200*m,'+1 200 ₽/м²']]};
+const cs={type:'house',area:150,wall:0,lv:2,ex:new Set()};
+function calc(){
+  const T=TYPES[cs.type],lv=T.lv[cs.lv],wm=T.walls?WALLS[cs.wall][1]:1;
+  let core=cs.area*T.base*wm*lv[1],extra=0;
+  (EXTRAS[cs.type]||[]).forEach(e=>{if(cs.ex.has(e[0]))extra+=e[3](cs.area)});
+  const total=Math.round((core+extra)/10000)*10000;
+  const inc=T.items.filter(i=>i[2]<=(T.walls?cs.lv:99));
+  const sum=inc.reduce((s,i)=>s+i[1],0);
+  const rows=inc.map(i=>({n:i[0],v:core*i[1]/sum,p:i[1]/sum}));
+  let m=cs.type==='flat'?Math.max(1,Math.round(cs.area/22*lv[2])):Math.round((2+cs.area/50)*lv[2]);
+  m=Math.max(m,cs.type==='bath'?1.5:1);
+  const dur=cs.type==='flat'?`${m}–${m+1} мес.`:cs.type==='bath'?`${Math.max(1,m)}–${Math.max(1,m)+1} мес.`:`${m}–${m+1} мес.`;
+  return{total,rows,extra,dur,per:Math.round(total/cs.area/100)*100,lv:lv[0]};
+}
+function paintCalc(){
+  const T=TYPES[cs.type],r=calc();
+  $('#cType').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k===cs.type}">${v.n}</button>`).join('');
+  $('#cLevel').innerHTML=T.lv.map((l,i)=>`<button data-l="${i}" aria-pressed="${i===cs.lv}">${l[0]}</button>`).join('');
+  $('#wallBox').hidden=!T.walls;
+  $('#cWall').innerHTML=WALLS.map((w,i)=>`<button data-w="${i}" aria-pressed="${i===cs.wall}">${w[0]}</button>`).join('');
+  const a=$('#area');a.min=T.min;a.max=T.max;a.value=cs.area;$('#aMin').textContent=T.min+' м²';$('#aMax').textContent=T.max+' м²';
+  $('#extras').innerHTML=(EXTRAS[cs.type]||[]).map(e=>`<button class="tgl" data-e="${e[0]}" aria-pressed="${cs.ex.has(e[0])}"><i></i><span>${e[1]}<small>${e[2]}</small></span><b>${e[4]}</b></button>`).join('');
+  paintOut(r);
+}
+function paintOut(r=calc()){
+  const a=$('#area');
+  $('#areaOut').textContent=cs.area+' м²';
+  a.style.setProperty('--p',((cs.area-a.min)/(a.max-a.min)*100)+'%');
+  $('#total').textContent=mln(r.total);
+  $('#rangeTxt').textContent=`Вилка: ${mln(r.total*.93)} — ${mln(r.total*1.07)}`;
+  $('#perM').textContent=fmt(r.per);$('#dur').textContent=r.dur;
+  const max=Math.max(...r.rows.map(x=>x.v));
+  $('#bk').innerHTML=r.rows.map(x=>`<div><span>${x.n}</span><span>${mln(x.v)}</span><span class="b"><i style="width:${x.v/max*100}%"></i></span></div>`).join('')+(r.extra?`<div><span>Дополнительно</span><span>${mln(r.extra)}</span><span class="b"><i style="width:${Math.min(100,r.extra/max*100)}%"></i></span></div>`:'');
+}
+$('#cType').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;cs.type=b.dataset.t;const T=TYPES[cs.type];cs.area=T.def;cs.lv=T.lv.length-1>=2&&cs.type!=='flat'?2:1;cs.ex.clear();paintCalc();$(`[data-t="${cs.type}"]`).focus({preventScroll:true})});
+$('#cLevel').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;cs.lv=+b.dataset.l;$$('#cLevel button').forEach(x=>x.setAttribute('aria-pressed',x===b));paintOut()});
+$('#cWall').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;cs.wall=+b.dataset.w;$$('#cWall button').forEach(x=>x.setAttribute('aria-pressed',x===b));paintOut()});
+$('#extras').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const k=b.dataset.e;cs.ex.has(k)?cs.ex.delete(k):cs.ex.add(k);b.setAttribute('aria-pressed',cs.ex.has(k));paintOut()});
+$('#area').addEventListener('input',e=>{cs.area=+e.target.value;paintOut()});
+$('#calcLead').addEventListener('click',e=>{
+  const T=TYPES[cs.type],r=calc();
+  openLead(`Расчёт: ${T.n}, ${cs.area} м², ${r.lv}${T.walls?', '+WALLS[cs.wall][0]:''} — ${mln(r.total)}`,e.currentTarget);
+});
+
+/* ================= этапы ================= */
+const STEPS=[
+ {n:'Заявка и выезд инженера',d:'1 день',t:'Приезжаем на участок или объект, замеряем, обсуждаем задачи и бюджет. Выезд бесплатный.',l:['Обмеры и фотофиксация','Оценка участка и коммуникаций','Предварительный бюджет на месте']},
+ {n:'Проект и смета',d:'7–14 дней',t:'Готовим проект или адаптируем типовой и рассчитываем смету с разбивкой по этапам и материалам.',l:['Планировки и 3D-визуализация','Детальная смета без «скрытых» пунктов','Согласование решений с вами']},
+ {n:'Договор с фикс-ценой',d:'1–3 дня',t:'Фиксируем стоимость, график и порядок оплаты. Все условия — на бумаге.',l:['Цена не меняется по нашей вине','График работ с датами','Гарантийные обязательства']},
+ {n:'Фундамент и коробка',d:'2–4 мес.',t:'Возводим основание, стены и кровлю. Закрываем контур здания, чтобы можно было работать зимой.',l:['Еженедельный фотоотчёт','Прораб на связи','Акты скрытых работ']},
+ {n:'Инженерия и отделка',d:'2–5 мес.',t:'Монтируем отопление, электрику, водоснабжение и делаем чистовую отделку по согласованному проекту.',l:['Тёплые полы и котёл','Электрика и слаботочка','Чистовая отделка']},
+ {n:'Сдача и гарантия',d:'1 неделя',t:'Вместе проверяем объект, подписываем акт и передаём гарантийный паспорт и документы.',l:['Проверка по чек-листу','Акт приёма-передачи','Гарантия 10 лет на конструктив']},
+];
+let sp=0;
+function paintSteps(){
+  $('#steps').innerHTML=STEPS.map((s,i)=>`<button class="step" role="tab" id="st${i}" data-i="${i}" aria-selected="${i===sp}" aria-controls="stepPane" tabindex="${i===sp?0:-1}"><i>0${i+1}</i><span>${s.n}</span></button>`).join('');
+  const s=STEPS[sp];
+  $('#stepPane').setAttribute('aria-labelledby','st'+sp);
+  $('#stepPane').innerHTML=`<div class="big"><span>Этап 0${sp+1} из 06</span><b>${s.d}</b></div><div class="txt"><h3>${s.n}</h3><p>${s.t}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('.step');if(!b)return;sp=+b.dataset.i;paintSteps();$('#st'+sp).focus({preventScroll:true})});
+$('#steps').addEventListener('keydown',e=>{
+  const n=STEPS.length;let i=null;if(e.key==='ArrowRight')i=(sp+1)%n;if(e.key==='ArrowLeft')i=(sp-1+n)%n;
+  if(i!==null){e.preventDefault();sp=i;paintSteps();$('#st'+sp).focus()}
+});
+
+/* ================= слои ================= */
+const overlay=$('#overlay');
+let layer=null,lastF=null;
+function openLayer(el,sel,trig){
+  if(layer&&layer!==el)closeLayer(true);
+  layer=el;lastF=trig||document.activeElement;el.inert=false;el.classList.add('on');overlay.classList.add('on');document.body.classList.add('lock');
+  setTimeout(()=>{const f=$(sel,el);f&&f.focus({preventScroll:true})},60);
+}
+function closeLayer(skip){
+  if(!layer)return;layer.classList.remove('on');layer.inert=true;overlay.classList.remove('on');document.body.classList.remove('lock');
+  const f=lastF;layer=null;if(!skip&&f&&f.focus)f.focus({preventScroll:true});
+}
+overlay.addEventListener('click',()=>closeLayer());
+document.addEventListener('keydown',e=>{
+  if(!layer)return;if(e.key==='Escape'){closeLayer();return}
+  if(e.key!=='Tab')return;
+  const f=$$('button:not([disabled]),input,textarea,a[href]',layer).filter(x=>!x.closest('[hidden]')&&x.offsetParent!==null);
+  if(!f.length)return;const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+function openProject(id,trig){
+  const p=PROJECTS.find(x=>x.id===id),pm=$('#pm');
+  pm.innerHTML=`<button class="x" data-close aria-label="Закрыть"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button><div class="pm-grid"><div class="pm-art">${art(p.art,p.pal)}</div><div class="pm-info"><span class="tag">${CATN[p.cat]} · ${p.mat}</span><h2 id="pmT">${p.name}</h2><p>${p.desc}</p><div class="pm-spec"><div>Площадь<b>${nf.format(p.m)} м²</b></div><div>Срок<b>${p.t}</b></div><div>Стоимость<b>${mln(p.price)}</b></div><div>Цена за м²<b>${fmt(p.price/p.m)}</b></div></div><button class="btn" data-lead="Проект: ${p.name}" data-from="pm">Хочу похожий проект</button></div></div>`;
+  openLayer(pm,'.x',trig);
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')){closeLayer();return}
+  const l=e.target.closest('[data-lead]');
+  if(l){$('#hdr').classList.remove('nav-open');const from=l.dataset.from==='pm'?lastF:l;openLead(l.dataset.lead,from)}
+});
+
+/* ================= форма заявки ================= */
+const TOP=['Дом','Баня / дача','Ремонт','Коммерция'];
+function formHTML(p,ctx,title='Оставьте заявку',sub='Перезвоним в течение 30 минут в рабочее время и договоримся о бесплатном выезде.'){
+  return `<div data-form="${p}"><h3 id="${p==='l'?'leadT':'inT'}">${title}</h3><p style="color:var(--mute);font-size:14px;margin-bottom:18px">${sub}</p>${ctx?`<div class="ctx">${ctx}</div>`:''}
+  <form novalidate data-f="${p}">
+  <div class="fld"><label for="${p}Name">Имя <span class="err" role="alert"></span></label><input class="inp" id="${p}Name" autocomplete="given-name" placeholder="Как к вам обращаться"></div>
+  <div class="fld"><label for="${p}Phone">Телефон <span class="err" role="alert"></span></label><input class="inp" id="${p}Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 (___) ___-____"></div>
+  <div class="fld"><div class="lab">Что планируете</div><div class="pills" role="group" aria-label="Тема">${TOP.map(t=>`<button type="button" class="pill" data-top="${t}" aria-pressed="false">${t}</button>`).join('')}</div></div>
+  <button class="btn" type="submit">Отправить заявку</button><p class="fine">Демо: данные никуда не отправляются</p></form></div>`;
+}
+function wire(root,done){
+  const f=$('form',root);
+  $('input[type=tel]',f).addEventListener('input',e=>{
+    let v=e.target.value.replace(/\D/g,'');if(v[0]==='1')v=v.slice(1);v=v.slice(0,10);
+    let o=v.length?'+1 ('+v.slice(0,3):'';if(v.length>=3)o+=') '+v.slice(3,6);if(v.length>=6)o+='-'+v.slice(6,10);e.target.value=o;
+  });
+  let top=null;
+  $('.pills',f).addEventListener('click',e=>{const b=e.target.closest('[data-top]');if(!b)return;top=top===b.dataset.top?null:b.dataset.top;$$('.pill',f).forEach(x=>x.setAttribute('aria-pressed',x.dataset.top===top))});
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=$('input:not([type=tel])',f),p=$('input[type=tel]',f);let ok=true;
+    const set=(inp,bad,msg)=>{const er=inp.closest('.fld').querySelector('.err');er.textContent=bad?msg:'';inp.classList.toggle('bad',bad);if(bad)ok=false};
+    set(n,n.value.trim().length<2,'Укажите имя');set(p,p.value.replace(/\D/g,'').length<11,'Неполный номер');
+    if(!ok){$('.inp.bad',f).focus();return}
+    root.innerHTML=`<div class="done"><i><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><h3>Заявка принята</h3><p>${n.value.trim()}, спасибо! Инженер свяжется с вами в течение 30 минут в рабочее время и назначит бесплатный выезд.</p>${layer?'<button class="btn dark" data-close>Закрыть</button>':'<button class="btn line" data-again>Отправить ещё одну</button>'}</div>`;
+    if(layer)$('.btn',root).focus();
+  });
+}
+function openLead(ctx,trig){
+  $('#leadForm').innerHTML=formHTML('l',ctx);wire($('#leadForm'));
+  openLayer($('#lead'),'#lName',trig);
+}
+function paintInline(){
+  const r=$('#inlineForm');r.innerHTML=formHTML('c','','Бесплатная консультация','Опишите задачу — ответим в течение рабочего дня. Выезд инженера бесплатный.');wire(r);
+}
+$('#inlineForm').addEventListener('click',e=>{if(e.target.closest('[data-again]'))paintInline()});
+
+/* ================= прочее ================= */
+const hdr=$('#hdr'),burger=$('#burger');
+burger.addEventListener('click',()=>{const o=hdr.classList.toggle('nav-open');burger.setAttribute('aria-expanded',o)});
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a')){hdr.classList.remove('nav-open');burger.setAttribute('aria-expanded',false)}});
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+  $$('.rv').forEach(el=>io.observe(el));
+}else $$('.rv').forEach(el=>el.classList.add('in'));
+$('#heroArt').innerHTML=scene('gable',{mode:'line',dims:true}).replace('<svg ','<svg class="main" ');
+paintSvc();paintProjects();paintCalc();paintSteps();paintInline();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
